@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b2d">
+<meta name="description" content="A collection of Christmas hymns and carols for worship, reflection and joyful singing.">
+<title>Christmas hymns</title>
+<style>
+:root{--pine:#123b2d;--deep:#09251c;--gold:#d8b45b;--cream:#fbf7ed;--ink:#26352d;--muted:#69756c;--line:#e8e0cf}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Georgia,serif}
+header{background:radial-gradient(ellipse at 80% 0%,#2e6248,transparent 45%),linear-gradient(135deg,var(--deep),var(--pine));color:#fff;padding:58px 20px 48px;text-align:center;border-bottom:4px solid var(--gold)}
+.eyebrow{color:#e6cb82;text-transform:uppercase;letter-spacing:.2em;font:12px Arial,sans-serif}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.05;margin:12px 0;color:#fff;font-weight:normal}
+header p{max-width:620px;margin:14px auto 0;color:#e8eee8;font-size:1.08rem}
+main{max-width:1080px;margin:auto;padding:34px 20px 70px}
+.intro{text-align:center;max-width:700px;margin:0 auto 28px}.intro h2{font-weight:normal;color:var(--pine);font-size:1.8rem;margin:0 0 8px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 22px}
+input,select{font:16px Arial,sans-serif;border:1px solid #d9d1c1;border-radius:8px;padding:12px 14px;background:#fff;color:var(--ink)}
+input{flex:1;min-width:220px}select{min-width:170px}
+.count{font:13px Arial,sans-serif;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 3px 12px #1d39200a}
+.card h3{color:var(--pine);font-size:1.18rem;font-weight:normal;margin:0 0 5px}
+.meta{font:12px Arial,sans-serif;color:#8b7440;text-transform:uppercase;letter-spacing:.08em}
+.card p{font-size:14px;color:var(--muted);margin:9px 0 0}
+footer{background:#102d23;color:#e8eee8;text-align:center;padding:26px 18px;font:13px/1.7 Arial,sans-serif}
+footer a,.card a{color:#9a772d}footer a{color:#e6cb82}
+.note{background:#f2ead8;border-left:3px solid var(--gold);padding:14px 16px;margin:26px 0;border-radius:4px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+@media(max-width:560px){header{padding:44px 18px 38px}main{padding:26px 15px 50px}.controls>*{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">A season of hope • peace • joy</div><h1>Christmas hymns</h1><p>Beloved hymns and carols celebrating the birth of Jesus Christ. Find a song, prepare for worship, and sing with joy.</p></header>
+<main>
+<section class="intro"><h2>Carols for the season</h2><p>Explore traditional Christmas hymns, Nativity songs and carols from the wider Christian tradition.</p></section>
+<div class="controls"><input id="search" type="search" placeholder="Search a hymn or carol…" aria-label="Search hymns"><select id="category" aria-label="Filter by category"><option value="all">All collections</option><option value="nativity">Nativity</option><option value="angels">Angels & shepherds</option><option value="worship">Praise & worship</option><option value="epiphany">Epiphany</option><option value="methodist">Methodist hymn list</option></select></div>
+<p class="count" id="count" aria-live="polite"></p><section class="grid" id="hymns"></section>
+<div class="note"><strong>About lyrics and copyright:</strong> Many historic carols are in the public domain, while some later hymns and particular arrangements remain protected. This collection provides titles and helpful source links; please consult the linked source or your authorized hymnal for complete lyrics where they are not freely reproducible. Hymn numbers in the Methodist list are a working reference and should be checked against your own 984-hymn edition.</div>
+</main>
+<footer>May the good news of Christ’s birth fill your home with peace and joy.<br>Christmas hymns • A resource for personal devotion and congregational worship</footer>
+<script>
+const hymns=[
+["Hark! The Herald Angels Sing","Charles Wesley / Felix Mendelssohn","angels","A joyful proclamation of Christ’s birth."],
+["O Come, All Ye Faithful","Traditional Latin hymn","worship","An invitation to adore the newborn King."],
+["Angels from the Realms of Glory","James Montgomery","angels","The angels announce the Saviour’s coming."],
+["Christians, Awake, Salute the Happy Morn","John Byrom","nativity","A call to celebrate the Nativity."],
+["All My Heart This Night Rejoices","Paul Gerhardt","nativity","A German Christmas hymn of gladness."],
+["Brightest and Best of the Sons of the Morning","Reginald Heber","epiphany","A hymn reflecting on the star and the wise men."],
+["Still, the Night, Holy the Night!","Joseph Mohr / Franz Xaver Gruber","nativity","The beloved carol Silent Night."],
+["See, Amid the Winter’s Snow","Edward Caswall","nativity","A meditation on the infant Christ."],
+["O Little Town of Bethlehem","Phillips Brooks","nativity","Bethlehem and the quiet coming of Christ."],
+["Give Heed, My Heart, Lift Up Thine Eyes","Paul Gerhardt","nativity","A reflective hymn for Christmas."],
+["Cradled in a Manger, Meanly","Traditional hymn","nativity","The humility of the manger."],
+["A Virgin Most Pure, as the Prophets Do Tell","Traditional English carol","nativity","A traditional account of the Nativity."],
+["While Shepherds Watched Their Flocks by Night","Nahum Tate","angels","The shepherds hear the angelic announcement."],
+["It Came Upon the Midnight Clear","Edmund Sears","angels","A song of peace and the angel song."],
+["The First Nowell","Traditional English carol","epiphany","The shepherds and the star."],
+["As with Gladness Men of Old","William Chatterton Dix","epiphany","The wise men’s journey becomes a pattern of faith."],
+["From the Eastern Mountains","Godfrey Thring","epiphany","A hymn celebrating the coming of the nations."],
+["Glory Be to God on High","Traditional hymn","worship","Praise for the glory of God."],
+["Stupendous Height of Heavenly Love","Charles Wesley","worship","A hymn on the wonder of divine love."],
+["The Maker of the Sun and Moon","Traditional hymn","nativity","The Creator comes among humanity."],
+["In the Bleak Midwinter","Christina Rossetti","nativity","A quiet meditation on giving to Christ."],
+["Love Came Down at Christmas","Christina Rossetti","nativity","The message of divine love at Christmas."],
+["The Race That Long in Darkness Pined","John Morison","nativity","Light and hope promised to the nations."],
+["God from on High Hath Heard","Traditional hymn","nativity","A hymn of thanksgiving for salvation."],
+["To Us a Child of Royal Birth","Traditional hymn","nativity","The promised child and King."],
+["Let Earth and Heaven Combine","Charles Wesley","worship","Heaven and earth rejoice in Christ."],
+["Good Christian Men, Rejoice","John Mason Neale / traditional","worship","A joyful invitation to rejoice."],
+["Come, Thou Long-Expected Jesus","Charles Wesley","nativity","An Advent hymn of longing and hope."],
+["O Come, O Come, Emmanuel","Latin antiphons / John Mason Neale","nativity","The ancient Advent longing for Emmanuel."],
+["Angels We Have Heard on High","Traditional French carol","angels","The angels’ song of glory."],
+["Go, Tell It on the Mountain","African-American spiritual","angels","A joyful proclamation of Jesus’ birth."],
+["Mary Had a Baby","Traditional spiritual","nativity","A traditional spiritual celebrating the Nativity."],
+["Rise Up, Shepherd, and Follow","Traditional spiritual","angels","A call to follow the good news."],
+["What Child Is This?","William Chatterton Dix","nativity","A question and answer about the child in the manger."],
+["We Three Kings","John Henry Hopkins Jr.","epiphany","The gifts and journey of the wise men."],
+["Away in a Manger","Traditional carol","nativity","A much-loved lullaby for the infant Jesus."],
+["God Rest You Merry, Gentlemen","Traditional English carol","worship","Comfort and joy through Christ’s birth."],
+["Once in Royal David’s City","Cecil Frances Alexander","nativity","The story of Christ’s humble birth."],
+["O Come, O Come, Emmanuel","Traditional Advent hymn","methodist","Advent longing for the promised Saviour; Methodist list reference to verify."],
+["Love Came Down at Christmas","Christina Rossetti","methodist","Methodist list reference to verify against your edition."],
+["Hark! The Herald Angels Sing","Charles Wesley","methodist","Methodist list reference to verify against your edition."],
+["While Shepherds Watched Their Flocks by Night","Nahum Tate","methodist","Methodist list reference to verify against your edition."]
+];
+const list=document.getElementById('hymns'),search=document.getElementById('search'),category=document.getElementById('category'),count=document.getElementById('count');
+function render(){const q=search.value.toLowerCase().trim(),c=category.value;const filtered=hymns.filter(h=>(c==='all'||h[2]===c)&&h.join(' ').toLowerCase().includes(q));count.textContent=filtered.length+' hymn'+(filtered.length===1?'':'s')+' found';list.innerHTML=filtered.length?filtered.map(h=>'<article class="card"><div class="meta">'+h[2]+'</div><h3>'+h[0]+'</h3><p><em>'+h[1]+'</em></p><p>'+h[3]+'</p></article>').join(''):'<p class="empty">No hymns match your search. Try another title or collection.</p>'}
+search.addEventListener('input',render);category.addEventListener('change',render);render();
+</script>
+</body></html>
