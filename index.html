@@ -38,7 +38,7 @@ input{flex:1;min-width:220px}select{min-width:170px}
 .card h3{color:var(--pine);font-size:1.18rem;font-weight:normal;margin:0 0 5px;padding-right:20px}
 .meta{font:12px Arial,sans-serif;color:#9b6c14;text-transform:uppercase;letter-spacing:.08em;font-weight:bold}
 .card p{font-size:14px;color:var(--muted);margin:9px 0 0}
-.lyrics-panel{margin-top:12px;padding:13px;background:#fff9e9;border:1px solid #eadbb8;border-radius:10px}.lyrics-panel summary{cursor:pointer;color:#145b3a;font:bold 14px Arial,sans-serif;padding:7px}.lyrics-panel p{white-space:pre-line;color:#35443a;font:15px/1.7 Georgia,serif;margin:8px 0 14px}.lyrics-source{font:12px Arial,sans-serif;color:#6d624b}.lyrics-source a{color:#17613e}\nfooter{position:relative;overflow:hidden;background:linear-gradient(120deg,#082b20,#145b3a 55%,#761f31);color:#fff7e3;text-align:center;padding:30px 18px 28px;border-top:6px solid var(--gold);font:13px/1.7 Arial,sans-serif}
+.lyrics-panel{margin-top:12px;padding:13px;background:#fff9e9;border:1px solid #eadbb8;border-radius:10px}.lyrics-panel p{white-space:pre-line;color:#35443a;font:15px/1.7 Georgia,serif;margin:8px 0 14px}.lyrics-source{font:12px Arial,sans-serif;color:#6d624b}.lyrics-source a{color:#17613e}.hymn-card{display:block;padding:0}.hymn-card-summary{display:block;cursor:pointer;list-style:none;padding:19px 18px 18px}.hymn-card-summary::-webkit-details-marker{display:none}.hymn-card-summary .open-hint{font:bold 12px Arial,sans-serif;color:#17613e;text-transform:uppercase;letter-spacing:.05em;margin-top:13px}.hymn-card[open] .hymn-card-summary{border-bottom:1px solid var(--line);background:#f8fbf4}.hymn-card summary:focus-visible{outline:3px solid #e7c65f;outline-offset:-4px;border-radius:10px}\nfooter{position:relative;overflow:hidden;background:linear-gradient(120deg,#082b20,#145b3a 55%,#761f31);color:#fff7e3;text-align:center;padding:30px 18px 28px;border-top:6px solid var(--gold);font:13px/1.7 Arial,sans-serif}
 .footer-decor{font-size:27px;letter-spacing:.3em;margin-bottom:8px}
 footer:after{content:"❄  ✧  ❄  ✧  ❄  ✧  ❄";display:block;color:#f2d77f;letter-spacing:.7em;margin-top:12px}
 footer a,.card a{color:#9a772d}footer a{color:#e6cb82}
@@ -106,40 +106,31 @@ const search=document.getElementById("search");
 const category=document.getElementById("category");
 const count=document.getElementById("count");
 function render(){
-  const q=search.value.toLowerCase().trim();
-  const c=category.value;
-  const filtered=hymns.filter(h=>(c==="all"||h[2]===c)&&h.join(" ").toLowerCase().includes(q));
-  count.textContent=filtered.length+" hymn"+(filtered.length===1?"":"s")+" found";
+  const q=search.value.toLowerCase().trim(), c=category.value;
+  const filtered=hymns.filter(h=>(c==='all'||h[2]===c)&&h.join(' ').toLowerCase().includes(q));
+  count.textContent=filtered.length+' hymn'+(filtered.length===1?'':'s')+' found';
   list.replaceChildren();
-  if(!filtered.length){
-    const empty=document.createElement("p");
-    empty.className="empty";
-    empty.textContent="No hymns match your search. Try another title or collection.";
-    list.append(empty);
-    return;
-  }
+  if(!filtered.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='No hymns match your search. Try another title or collection.';list.append(empty);return;}
   for(const h of filtered){
-    const card=document.createElement("article");
-    card.className="card";
-    const meta=document.createElement("div");
-    meta.className="meta";
-    meta.textContent=h[2];
-    const title=document.createElement("h3");
-    title.textContent=h[0];
-    const author=document.createElement("p");
-    const em=document.createElement("em");
-    em.textContent=h[1];
-    author.append(em);
-    const description=document.createElement("p");
-    description.textContent=h[3];
-    const lyricsNote=document.createElement("p");
-    lyricsNote.className="lyrics-source";
-    lyricsNote.textContent="Lyrics will be added here. You can upload the wording from your hymnal.";
-    card.append(meta,title,author,description,lyricsNote);
-    list.append(card);
+    const card=document.createElement('details');card.className='card hymn-card';
+    const summary=document.createElement('summary');summary.className='hymn-card-summary';
+    const meta=document.createElement('div');meta.className='meta';meta.textContent=h[2];
+    const title=document.createElement('h3');title.textContent=h[0];
+    const author=document.createElement('p');const em=document.createElement('em');em.textContent=h[1];author.append(em);
+    const description=document.createElement('p');description.textContent=h[3];
+    const prompt=document.createElement('p');prompt.className='open-hint';prompt.textContent='Click to open lyrics';
+    summary.append(meta,title,author,description,prompt);card.append(summary);
+    const lyric=lyrics[h[0]],body=document.createElement('div');body.className='lyrics-panel';
+    if(lyric){
+      lyric[1].forEach(stanza=>{const p=document.createElement('p');p.textContent=stanza;body.append(p);});
+      const source=document.createElement('div');source.className='lyrics-source';source.append('Historic text source: ');
+      const a=document.createElement('a');a.href=lyric[0];a.target='_blank';a.rel='noopener';a.textContent='Hymn reference';source.append(a,' — public-domain wording; editions may vary.');body.append(source);
+    }else{
+      const msg=document.createElement('p');msg.className='lyrics-source';msg.textContent='Lyrics not yet added for this hymn. Please upload a photo, scan, or text of the lyrics from your hymnal, and I will add them here.';body.append(msg);
+    }
+    card.append(body);list.append(card);
   }
-}
-search.addEventListener("input",render);
+}search.addEventListener("input",render);
 category.addEventListener("change",render);
 render();
 
