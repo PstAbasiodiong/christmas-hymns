@@ -38,7 +38,7 @@ input{flex:1;min-width:220px}select{min-width:170px}
 .card h3{color:var(--pine);font-size:1.18rem;font-weight:normal;margin:0 0 5px;padding-right:20px}
 .meta{font:12px Arial,sans-serif;color:#9b6c14;text-transform:uppercase;letter-spacing:.08em;font-weight:bold}
 .card p{font-size:14px;color:var(--muted);margin:9px 0 0}
-footer{position:relative;overflow:hidden;background:linear-gradient(120deg,#082b20,#145b3a 55%,#761f31);color:#fff7e3;text-align:center;padding:30px 18px 28px;border-top:6px solid var(--gold);font:13px/1.7 Arial,sans-serif}
+.lyrics-panel{margin-top:12px;padding:13px;background:#fff9e9;border:1px solid #eadbb8;border-radius:10px}.lyrics-panel summary{cursor:pointer;color:#145b3a;font:bold 14px Arial,sans-serif;padding:7px}.lyrics-panel p{white-space:pre-line;color:#35443a;font:15px/1.7 Georgia,serif;margin:8px 0 14px}.lyrics-source{font:12px Arial,sans-serif;color:#6d624b}.lyrics-source a{color:#17613e}\nfooter{position:relative;overflow:hidden;background:linear-gradient(120deg,#082b20,#145b3a 55%,#761f31);color:#fff7e3;text-align:center;padding:30px 18px 28px;border-top:6px solid var(--gold);font:13px/1.7 Arial,sans-serif}
 .footer-decor{font-size:27px;letter-spacing:.3em;margin-bottom:8px}
 footer:after{content:"❄  ✧  ❄  ✧  ❄  ✧  ❄";display:block;color:#f2d77f;letter-spacing:.7em;margin-top:12px}
 footer a,.card a{color:#9a772d}footer a{color:#e6cb82}
@@ -53,7 +53,7 @@ footer a,.card a{color:#9a772d}footer a{color:#e6cb82}
 <section class="intro"><h2>Carols for the season</h2><p>Explore traditional Christmas hymns, Nativity songs and carols from the wider Christian tradition.</p></section>
 <div class="controls"><input id="search" type="search" placeholder="Search a hymn or carol…" aria-label="Search hymns"><select id="category" aria-label="Filter by category"><option value="all">All collections</option><option value="nativity">Nativity</option><option value="angels">Angels & shepherds</option><option value="worship">Praise & worship</option><option value="epiphany">Epiphany</option><option value="methodist">Methodist hymn list</option></select></div>
 <p class="count" id="count" aria-live="polite"></p><section class="grid" id="hymns"></section>
-<div class="note"><strong>About lyrics and copyright:</strong> Many historic carols are in the public domain, while some later hymns and particular arrangements remain protected. This collection provides titles and helpful source links; please consult the linked source or your authorized hymnal for complete lyrics where they are not freely reproducible. Hymn numbers in the Methodist list are a working reference and should be checked against your own 984-hymn edition.</div>
+<div class="note"><strong>About lyrics and copyright:</strong> Many historic carols are in the public domain, while some later hymns and particular arrangements remain protected. Public-domain lyrics are included where a historic text has been identified. Each lyric entry links to its reference source. Modern arrangements, translations and particular hymnal editions may have separate rights. Hymn numbers in the Methodist list are a working reference and should be checked against your own 984-hymn edition.</div>
 </main>
 <footer><div class="footer-decor" aria-hidden="true">🎄 🎁 🔔 ⭐ 🎄</div>May the good news of Christ’s birth fill your home with peace and joy.<br>Christmas hymns • A resource for personal devotion and congregational worship</footer>
 <script>
@@ -102,7 +102,95 @@ const hymns=[
 ["While Shepherds Watched Their Flocks by Night","Nahum Tate","methodist","Methodist list reference to verify against your edition."]
 ];
 const list=document.getElementById('hymns'),search=document.getElementById('search'),category=document.getElementById('category'),count=document.getElementById('count');
-function render(){const q=search.value.toLowerCase().trim(),c=category.value;const filtered=hymns.filter(h=>(c==='all'||h[2]===c)&&h.join(' ').toLowerCase().includes(q));count.textContent=filtered.length+' hymn'+(filtered.length===1?'':'s')+' found';list.innerHTML=filtered.length?filtered.map(h=>'<article class="card"><div class="meta">'+h[2]+'</div><h3>'+h[0]+'</h3><p><em>'+h[1]+'</em></p><p>'+h[3]+'</p></article>').join(''):'<p class="empty">No hymns match your search. Try another title or collection.</p>'}
-search.addEventListener('input',render);category.addEventListener('change',render);render();
+const lyrics={
+"Hark! The Herald Angels Sing":["https://library.timelesstruths.org/music/Hark_the_Herald_Angels_Sing/",[
+"Hark! the herald angels sing,\nGlory to the newborn King;\nPeace on earth, and mercy mild,\nGod and sinners reconciled!\nJoyful, all ye nations, rise,\nJoin the triumph of the skies;\nWith angelic hosts proclaim,\nChrist is born in Bethlehem!\nHark! the herald angels sing,\nGlory to the newborn King!",
+"Christ, by highest heaven adored;\nChrist, the everlasting Lord;\nLate in time, behold Him come,\nOffspring of a virgin’s womb.\nVeiled in flesh the Godhead see;\nHail th’incarnate Deity,\nPleased as man with us to dwell,\nJesus, our Emmanuel.",
+"Hail the heaven-born Prince of Peace!\nHail the Sun of Righteousness!\nLight and life to all He brings,\nRisen with healing in His wings.\nMild He lays His glory by,\nBorn that man no more may die;\nBorn to raise us from the earth,\nBorn to give us second birth."
+]],
+"O Come, All Ye Faithful":["https://hymnary.org/text/o_come_all_ye_faithful_joyful_and_triump",[
+"O come, all ye faithful, joyful and triumphant,\nO come ye, O come ye to Bethlehem!\nCome and behold Him, born the King of angels!\nO come, let us adore Him,\nO come, let us adore Him,\nO come, let us adore Him, Christ the Lord!",
+"God of God, Light of Light,\nLo, He abhors not the Virgin’s womb;\nVery God, begotten, not created: (Refrain)",
+"Sing, choirs of angels, sing in exultation,\nSing, all ye citizens of heaven above!\nGlory to God, all glory in the highest! (Refrain)",
+"Yea, Lord, we greet Thee, born this happy morning;\nJesus, to Thee be all glory given!\nWord of the Father, now in flesh appearing! (Refrain)"
+]],
+"Angels from the Realms of Glory":["https://hymnary.org/text/angels_from_the_realms_of_glory",[
+"Angels from the realms of glory,\nWing your flight o’er all the earth;\nYe who sang creation’s story,\nNow proclaim Messiah’s birth.\nCome and worship, come and worship,\nWorship Christ, the newborn King.",
+"Shepherds, in the field abiding,\nWatching o’er your flocks by night,\nGod with us is now residing;\nYonder shines the infant light. (Refrain)",
+"Sages, leave your contemplations;\nBrighter visions beam afar;\nSeek the great Desire of nations;\nYe have seen His natal star. (Refrain)",
+"Saints before the altar bending,\nWatching long in hope and fear,\nSuddenly the Lord, descending,\nIn His temple shall appear. (Refrain)"
+]],
+"Still, the Night, Holy the Night!":["https://hymnary.org/text/silent_night_holy_night",[
+"Silent night, holy night!\nAll is calm, all is bright\nRound yon Virgin Mother and Child.\nHoly Infant, so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.",
+"Silent night, holy night!\nShepherds quake at the sight;\nGlories stream from heaven afar,\nHeavenly hosts sing Alleluia;\nChrist the Saviour is born,\nChrist the Saviour is born.",
+"Silent night, holy night!\nSon of God, love’s pure light;\nRadiant beams from Thy holy face,\nWith the dawn of redeeming grace,\nJesus, Lord, at Thy birth,\nJesus, Lord, at Thy birth."
+]],
+"O Little Town of Bethlehem":["https://hymnary.org/text/o_little_town_of_bethlehem",[
+"O little town of Bethlehem,\nHow still we see thee lie!\nAbove thy deep and dreamless sleep\nThe silent stars go by;\nYet in thy dark streets shineth\nThe everlasting Light;\nThe hopes and fears of all the years\nAre met in thee tonight.",
+"For Christ is born of Mary,\nAnd gathered all above,\nWhile mortals sleep, the angels keep\nTheir watch of wond’ring love.\nO morning stars, together\nProclaim the holy birth,\nAnd praises sing to God the King,\nAnd peace to men on earth.",
+"How silently, how silently,\nThe wondrous gift is given!\nSo God imparts to human hearts\nThe blessings of His heaven.\nNo ear may hear His coming,\nBut in this world of sin,\nWhere meek souls will receive Him still,\nThe dear Christ enters in."
+]],
+"While Shepherds Watched Their Flocks by Night":["https://mirror.las.iastate.edu/tex-archive/macros/latex/contrib/songbook/contrib/CarolBook/CarolBookOH.pdf",[
+"While shepherds watched their flocks by night,\nAll seated on the ground,\nThe angel of the Lord came down,\nAnd glory shone around.",
+"Fear not, said he (for mighty dread\nHad seized their troubled minds);\nGlad tidings of great joy I bring\nTo you and all mankind.",
+"To you, in David’s town, this day\nIs born of David’s line\nA Saviour, who is Christ the Lord;\nAnd this shall be the sign:",
+"The heavenly Babe you there shall find\nTo human view displayed,\nAll meanly wrapped in swathing bands,\nAnd in a manger laid.",
+"Thus spake the seraph; and forthwith\nAppeared a shining throng\nOf angels, praising God, who thus\nAddressed their joyful song:",
+"All glory be to God on high,\nAnd to the earth be peace;\nGood will henceforth from heaven to men\nBegin, and never cease."
+]],
+"The First Nowell":["https://hymnary.org/text/the_first_nowell_the_angel_did_say",[
+"The first Nowell the angel did say\nWas to certain poor shepherds in fields as they lay;\nIn fields where they lay keeping their sheep,\nOn a cold winter’s night that was so deep.\nNowell, Nowell, Nowell, Nowell,\nBorn is the King of Israel.",
+"They looked up and saw a star\nShining in the east, beyond them far;\nAnd to the earth it gave great light,\nAnd so it continued both day and night. (Refrain)",
+"And by the light of that same star\nThree wise men came from country far;\nTo seek for a king was their intent,\nAnd to follow the star wherever it went. (Refrain)",
+"This star drew nigh to the northwest;\nO’er Bethlehem it took its rest,\nAnd there it did both stop and stay,\nRight over the place where Jesus lay. (Refrain)",
+"Then entered in those wise men three,\nFull reverently upon their knee,\nAnd offered there, in His presence,\nTheir gold, and myrrh, and frankincense. (Refrain)",
+"Then let us all with one accord\nSing praises to our heavenly Lord,\nThat hath made heaven and earth of nought,\nAnd with His blood our life hath bought. (Refrain)"
+]],
+"It Came Upon the Midnight Clear":["https://hymnary.org/text/it_came_upon_the_midnight_clear",[
+"It came upon the midnight clear,\nThat glorious song of old,\nFrom angels bending near the earth\nTo touch their harps of gold:\nPeace on the earth, good will to men,\nFrom heaven’s all-gracious King.\nThe world in solemn stillness lay\nTo hear the angels sing.",
+"Still through the cloven skies they come,\nWith peaceful wings unfurled;\nAnd still their heavenly music floats\nO’er all the weary world;\nAbove its sad and lowly plains\nThey bend on hovering wing,\nAnd ever o’er its Babel sounds\nThe blessed angels sing.",
+"Yet with the woes of sin and strife\nThe world has suffered long;\nBeneath the angel-strain have rolled\nTwo thousand years of wrong;\nAnd man, at war with man, hears not\nThe love-song which they bring;\nO hush the noise, ye men of strife,\nAnd hear the angels sing."
+]],
+"As with Gladness Men of Old":["https://hymnary.org/text/as_with_gladness_men_of_old",[
+"As with gladness men of old\nDid the guiding star behold;\nAs with joy they hailed its light,\nLeading onward, beaming bright;\nSo, most gracious Lord, may we\nEvermore be led to Thee.",
+"As with joyful steps they sped\nTo that lowly manger-bed;\nThere to bend the knee before\nHim whom heaven and earth adore;\nSo may we with willing feet\nEver seek Thy mercy-seat.",
+"As they offered gifts most rare\nAt Thy cradle, rude and bare;\nSo may we with holy joy,\nPure and free from sin’s alloy,\nAll our costliest treasures bring,\nChrist, to Thee, our heavenly King."
+]],
+"In the Bleak Midwinter":["https://hymnary.org/text/in_the_bleak_midwinter",[
+"In the bleak midwinter, frosty wind made moan,\nEarth stood hard as iron, water like a stone;\nSnow had fallen, snow on snow, snow on snow,\nIn the bleak midwinter, long ago.",
+"Our God, heaven cannot hold Him, nor earth sustain;\nHeaven and earth shall flee away when He comes to reign:\nIn the bleak midwinter a stable-place sufficed\nThe Lord God Almighty, Jesus Christ.",
+"Enough for Him, whom cherubim worship night and day,\nA breastful of milk, and a mangerful of hay;\nEnough for Him, whom angels fall down before,\nThe ox and ass and camel which adore.",
+"What can I give Him, poor as I am?\nIf I were a shepherd, I would bring a lamb;\nIf I were a wise man, I would do my part;\nYet what I can I give Him: give my heart."
+]],
+"Love Came Down at Christmas":["https://hymnary.org/text/love_came_down_at_christmas",[
+"Love came down at Christmas,\nLove all lovely, Love divine;\nLove was born at Christmas;\nStar and angels gave the sign.",
+"Worship we the Godhead,\nLove incarnate, Love divine;\nWorship we our Jesus:\nBut wherewith for sacred sign?",
+"Love shall be our token;\nLove be yours and love be mine;\nLove to God and all men,\nLove for plea and gift and sign."
+]],
+"What Child Is This?":["https://hymnary.org/text/what_child_is_this_who_laid_to_rest",[
+"What Child is this, who, laid to rest,\nOn Mary’s lap is sleeping?\nWhom angels greet with anthems sweet,\nWhile shepherds watch are keeping?\nThis, this is Christ the King,\nWhom shepherds guard and angels sing;\nHaste, haste to bring Him laud,\nThe Babe, the Son of Mary!",
+"Why lies He in such mean estate,\nWhere ox and ass are feeding?\nGood Christian, fear: for sinners here\nThe silent Word is pleading. (Refrain)",
+"So bring Him incense, gold, and myrrh,\nCome, peasant, king, to own Him;\nThe King of kings salvation brings,\nLet loving hearts enthrone Him. (Refrain)"
+]],
+"We Three Kings":["https://hymnary.org/text/we_three_kings_of_orient_are",[
+"We three kings of Orient are;\nBearing gifts we traverse afar,\nField and fountain, moor and mountain,\nFollowing yonder star.\nO star of wonder, star of light,\nStar with royal beauty bright,\nWestward leading, still proceeding,\nGuide us to Thy perfect light.",
+"Born a King on Bethlehem’s plain,\nGold I bring to crown Him again,\nKing forever, ceasing never,\nOver us all to reign. (Refrain)",
+"Frankincense to offer have I;\nIncense owns a Deity nigh;\nPrayer and praising, voices raising,\nWorshipping God on high. (Refrain)",
+"Myrrh is mine; its bitter perfume\nBreathes a life of gathering gloom;\nSorrowing, sighing, bleeding, dying,\nSealed in the stone-cold tomb. (Refrain)",
+"Glorious now behold Him arise,\nKing and God and sacrifice;\nAlleluia, Alleluia,\nSounds through the earth and skies. (Refrain)"
+]],
+"Come, Thou Long-Expected Jesus":["https://hymnary.org/hymn/EH1916/55",[
+"Come, Thou long-expected Jesus,\nBorn to set Thy people free;\nFrom our fears and sins release us,\nLet us find our rest in Thee.",
+"Israel’s strength and consolation,\nHope of all the earth Thou art;\nDear desire of every nation,\nJoy of every longing heart.",
+"Born Thy people to deliver,\nBorn a child, and yet a King,\nBorn to reign in us forever,\nNow Thy gracious kingdom bring.",
+"By Thine own eternal Spirit,\nRule in all our hearts alone;\nBy Thine all-sufficient merit,\nRaise us to Thy glorious throne."
+]],
+"Away in a Manger":["https://hymnary.org/text/away_in_a_manger_no_crib_for_a_bed",[
+"Away in a manger, no crib for a bed,\nThe little Lord Jesus laid down His sweet head;\nThe stars in the bright sky looked down where He lay,\nThe little Lord Jesus asleep on the hay.",
+"The cattle are lowing, the Baby awakes,\nBut little Lord Jesus, no crying He makes;\nI love Thee, Lord Jesus; look down from the sky,\nAnd stay by my cradle till morning is nigh.",
+"Be near me, Lord Jesus; I ask Thee to stay\nClose by me forever, and love me, I pray;\nBless all the dear children in Thy tender care,\nAnd fit us for heaven to live with Thee there."
+]]
+};
+function render(){const q=search.value.toLowerCase().trim(),c=category.value;const filtered=hymns.filter(h=>(c==='all'||h[2]===c)&&h.join(' ').toLowerCase().includes(q));count.textContent=filtered.length+' hymn'+(filtered.length===1?'':'s')+' found';list.innerHTML=filtered.length?filtered.map(h=>{const l=lyrics[h[0]];const lyricHtml=l?'<details class="lyrics-panel"><summary>Read full lyrics</summary>'+l[1].map(v=>'<p>'+v.replace(/\\n/g,'<br>')+'</p>').join('')+'<div class="lyrics-source">Historic text source: <a href="'+l[0]+'" target="_blank" rel="noopener">Hymn reference</a>. Public-domain wording; editions may vary.</div></details>':'<p class="lyrics-source">Lyrics not yet added. You can upload the wording from your hymnal for this hymn.</p>';return '<article class="card"><div class="meta">'+h[2]+'</div><h3>'+h[0]+'</h3><p><em>'+h[1]+'</em></p><p>'+h[3]+'</p>'+lyricHtml+'</article>'}).join(''):'<p class="empty">No hymns match your search. Try another title or collection.</p>'}\nsearch.addEventListener('input',render);category.addEventListener('change',render);render();
 </script>
 </body></html>
