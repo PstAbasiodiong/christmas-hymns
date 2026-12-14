@@ -82,6 +82,31 @@ main{max-width:1120px;padding-top:28px}
 footer{background:linear-gradient(120deg,#061b17,#15513a 55%,#681c2a)}
 @media(max-width:560px){.cinema-stage{padding:22px 13px 0}.tv-wrap{padding:7px;border-radius:13px}.tv-topline,.tv-bottomline{font-size:8px;letter-spacing:.04em}.tv-screen{height:250px}.screen-caption span{font-size:8px}.cinema-intro p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.screen-slide,.snow-layer{animation:none}.slide-tree{opacity:1}}
+\n
+/* Christmas carol cinema at the foot of the hymn collection */
+.carol-cinema{margin:54px auto 0;padding:42px clamp(14px,3vw,34px) 35px;max-width:1160px;background:radial-gradient(ellipse at 50% 0,#285b42 0,#102e26 52%,#071713 100%);border:1px solid #c7a75b;border-radius:22px;color:#fff;box-shadow:0 16px 42px #061c1733;overflow:hidden}
+.carol-heading{text-align:center;margin:0 auto 25px;max-width:760px}
+.carol-heading h2{font:normal clamp(1.8rem,4vw,3rem) Georgia,serif;color:#fff0c7;margin:9px 0}
+.carol-heading p{color:#d9e8dc;margin:0;font-size:14px}
+.concert-film{max-width:940px;margin:0 auto 27px;padding:12px;background:linear-gradient(140deg,#e5c779,#75572b 18%,#17130f 22%,#0b0b0a 82%,#c69d4c);border:2px solid #e6c979;border-radius:17px;box-shadow:0 15px 38px #0008,0 0 0 4px #4b3821}
+.film-label{display:flex;justify-content:space-between;gap:10px;padding:2px 7px 10px;color:#f4d889;font:700 9px Arial,sans-serif;letter-spacing:.15em}
+.film-light{color:#ff9a82}
+.film-screen{position:relative;width:100%;aspect-ratio:16/9;background:#050908;border:3px solid #050505;border-radius:6px;overflow:hidden}
+.film-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 7px 1px;color:#f5e5bb}
+.film-caption strong{font:normal 18px Georgia,serif}.film-caption span{font:12px Arial,sans-serif;color:#d5c69e}
+.concert-gallery{max-width:1050px;margin:28px auto 34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.concert-scene{position:relative;margin:0;min-height:170px;aspect-ratio:4/5;border:1px solid #c7a75b;border-radius:12px;overflow:hidden;box-shadow:0 7px 20px #0007}
+.concert-scene img{width:100%;height:100%;object-fit:cover;display:block;animation:sceneDrift 18s ease-in-out infinite alternate}
+.concert-scene:nth-child(2) img{animation-delay:-4s}.concert-scene:nth-child(3) img{animation-delay:-8s}.concert-scene:nth-child(4) img{animation-delay:-12s}
+@keyframes sceneDrift{from{transform:scale(1)}to{transform:scale(1.13)}}
+.concert-scene:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#07130fe8)}
+.concert-scene figcaption{position:absolute;z-index:1;left:12px;right:12px;bottom:13px;color:#fff4d9;font:normal 15px Georgia,serif;text-shadow:0 2px 6px #000}
+.second-film{margin-top:20px}
+.cinema-note{text-align:center;color:#c7d8cb;font:12px Arial,sans-serif;margin:18px auto 0}
+@media(max-width:700px){.concert-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.concert-scene{min-height:145px}.film-caption{display:block}.film-caption span{display:block;margin-top:4px}}
+@media(max-width:420px){.carol-cinema{padding:28px 11px}.concert-gallery{gap:8px}.concert-scene{min-height:125px}.concert-scene figcaption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.concert-scene img{animation:none}}
 \n</style>
 </head>
 <body>
@@ -144,6 +169,28 @@ footer{background:linear-gradient(120deg,#061b17,#15513a 55%,#681c2a)}
 <details class="card hymn-card"><summary class="hymn-card-summary"><div class="meta">methodist</div><h3>While Shepherds Watched Their Flocks by Night</h3><p><em>Nahum Tate</em></p><p>Methodist list reference to verify against your edition.</p><p class="open-hint">Click to open lyrics</p></summary><div class="lyrics-panel"><p>While shepherds watched their flocks by night,<br>All seated on the ground,<br>The angel of the Lord came down,<br>And glory shone around.</p><p>Fear not, said he (for mighty dread<br>Had seized their troubled minds);<br>Glad tidings of great joy I bring<br>To you and all mankind.</p><p>To you, in David’s town, this day<br>Is born of David’s line<br>A Saviour, who is Christ the Lord;<br>And this shall be the sign:</p><p>The heavenly Babe you there shall find<br>To human view displayed,<br>All meanly wrapped in swathing bands,<br>And in a manger laid.</p><p>Thus spake the seraph; and forthwith<br>Appeared a shining throng<br>Of angels, praising God, who thus<br>Addressed their joyful song:</p><p>All glory be to God on high,<br>And to the earth be peace;<br>Good will henceforth from heaven to men<br>Begin, and never cease.</p><p class="lyrics-source">Source: <a href="https://mirror.las.iastate.edu/tex-archive/macros/latex/contrib/songbook/contrib/CarolBook/CarolBookOH.pdf" target="_blank" rel="noopener">Hymn reference</a></p></div></details>
 </section>
 </main>
+<section class="carol-cinema" aria-label="Christmas carol concert cinema">
+  <div class="carol-heading"><span class="cinema-kicker">A CHRISTMAS CAROL CONCERT</span><h2>Sing together in the joy of Christmas</h2><p>Step into a festive concert of voices, instruments and beautiful Christmas places.</p></div>
+  <div class="concert-film">
+    <div class="film-label"><span>LIVE FROM THE CHRISTMAS CONCERT HALL</span><span class="film-light">● PLAYING</span></div>
+    <div class="film-screen">
+      <iframe src="https://www.youtube-nocookie.com/embed/aai81HKW3jc?rel=0" title="Christmas choir and orchestra concert" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="film-caption"><strong>Choir & Orchestra</strong><span>Traditional Christmas carols in a grand festive setting</span></div>
+  </div>
+  <div class="concert-gallery" aria-label="Christmas concert scenes">
+    <figure class="concert-scene scene-cathedral"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85" alt="Snowy winter night beneath a starry sky"><figcaption>Christmas night beneath the stars</figcaption></figure>
+    <figure class="concert-scene scene-tree"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=85" alt="Beautifully decorated Christmas tree"><figcaption>A hall filled with Christmas lights</figcaption></figure>
+    <figure class="concert-scene scene-market"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85" alt="Festive Christmas decorations and lights"><figcaption>Festive streets and Christmas markets</figcaption></figure>
+    <figure class="concert-scene scene-candles"><img src="https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21e?auto=format&fit=crop&w=1200&q=85" alt="Warm Christmas lights and decorations"><figcaption>Candlelit Christmas celebrations</figcaption></figure>
+  </div>
+  <div class="concert-film second-film">
+    <div class="film-label"><span>ANOTHER CHRISTMAS PERFORMANCE</span><span class="film-light">● NOW SHOWING</span></div>
+    <div class="film-screen"><iframe src="https://www.youtube-nocookie.com/embed/jj2kZjIOZdo?rel=0" title="Orchestral Christmas carols sung by choir" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="film-caption"><strong>Carols from the grand hall</strong><span>Choir, orchestra and much-loved Christmas hymns</span></div>
+  </div>
+  <p class="cinema-note">Select play on either film to watch the full performance. Videos are provided by their respective YouTube channels.</p>
+</section>
 <footer><div class="footer-decor" aria-hidden="true">🎄 🎁 🔔 ⭐ 🎄</div>May the good news of Christ’s birth fill your home with peace and joy.<br>Christmas hymns • A resource for personal devotion and congregational worship</footer>
 <script>
 const hymns=[
