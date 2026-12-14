@@ -107,6 +107,7 @@ footer{background:linear-gradient(120deg,#061b17,#15513a 55%,#681c2a)}
 @media(max-width:700px){.concert-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.concert-scene{min-height:145px}.film-caption{display:block}.film-caption span{display:block;margin-top:4px}}
 @media(max-width:420px){.carol-cinema{padding:28px 11px}.concert-gallery{gap:8px}.concert-scene{min-height:125px}.concert-scene figcaption{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.concert-scene img{animation:none}}
+.shuffle-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:13px 7px 2px;color:#e5d5ac;font:12px Arial,sans-serif}.shuffle-actions button{border:1px solid #e5c779;border-radius:999px;background:linear-gradient(120deg,#f1d98f,#c69b4b);color:#17261d;font:700 13px Arial,sans-serif;padding:11px 19px;cursor:pointer;box-shadow:0 3px 10px #0005}.shuffle-actions button:hover{filter:brightness(1.08)}.shuffle-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 \n</style>
 </head>
 <body>
@@ -169,14 +170,15 @@ footer{background:linear-gradient(120deg,#061b17,#15513a 55%,#681c2a)}
 <details class="card hymn-card"><summary class="hymn-card-summary"><div class="meta">methodist</div><h3>While Shepherds Watched Their Flocks by Night</h3><p><em>Nahum Tate</em></p><p>Methodist list reference to verify against your edition.</p><p class="open-hint">Click to open lyrics</p></summary><div class="lyrics-panel"><p>While shepherds watched their flocks by night,<br>All seated on the ground,<br>The angel of the Lord came down,<br>And glory shone around.</p><p>Fear not, said he (for mighty dread<br>Had seized their troubled minds);<br>Glad tidings of great joy I bring<br>To you and all mankind.</p><p>To you, in David’s town, this day<br>Is born of David’s line<br>A Saviour, who is Christ the Lord;<br>And this shall be the sign:</p><p>The heavenly Babe you there shall find<br>To human view displayed,<br>All meanly wrapped in swathing bands,<br>And in a manger laid.</p><p>Thus spake the seraph; and forthwith<br>Appeared a shining throng<br>Of angels, praising God, who thus<br>Addressed their joyful song:</p><p>All glory be to God on high,<br>And to the earth be peace;<br>Good will henceforth from heaven to men<br>Begin, and never cease.</p><p class="lyrics-source">Source: <a href="https://mirror.las.iastate.edu/tex-archive/macros/latex/contrib/songbook/contrib/CarolBook/CarolBookOH.pdf" target="_blank" rel="noopener">Hymn reference</a></p></div></details>
 </section>
 </main>
-<section class="carol-cinema" aria-label="Christmas carol concert cinema">
-  <div class="carol-heading"><span class="cinema-kicker">A CHRISTMAS CAROL CONCERT</span><h2>Sing together in the joy of Christmas</h2><p>Step into a festive concert of voices, instruments and beautiful Christmas places.</p></div>
+<section class="carol-cinema" aria-label="Shuffling Christmas music and carol cinema">
+  <div class="carol-heading"><span class="cinema-kicker">THE CHRISTMAS CAROL CINEMA</span><h2>Let the Christmas music keep changing</h2><p>Enjoy a shuffled selection of John Williams Christmas music, Millennial Choirs &amp; Orchestras, and festive choir-and-orchestra performances from different places.</p></div>
   <div class="concert-film">
-    <div class="film-label"><span>LIVE FROM THE CHRISTMAS CONCERT HALL</span><span class="film-light">● PLAYING</span></div>
+    <div class="film-label"><span>CHRISTMAS CINEMA • SHUFFLE PLAYLIST</span><span class="film-light" id="shuffle-status">● SHUFFLING</span></div>
     <div class="film-screen">
-      <iframe src="https://www.youtube-nocookie.com/embed/aai81HKW3jc?rel=0" title="Christmas choir and orchestra concert" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe id="christmas-video" title="Shuffling Christmas music and carol performances" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    <div class="film-caption"><strong>Choir & Orchestra</strong><span>Traditional Christmas carols in a grand festive setting</span></div>
+    <div class="film-caption"><strong id="christmas-video-title">Christmas performance</strong><span id="christmas-video-description">A new selection will appear automatically.</span></div>
+    <div class="shuffle-actions"><button type="button" id="shuffle-next">⤨ Shuffle next video</button><span>Automatically changes every 3 minutes</span></div>
   </div>
   <div class="concert-gallery" aria-label="Christmas concert scenes">
     <figure class="concert-scene scene-cathedral"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85" alt="Snowy winter night beneath a starry sky"><figcaption>Christmas night beneath the stars</figcaption></figure>
@@ -184,14 +186,8 @@ footer{background:linear-gradient(120deg,#061b17,#15513a 55%,#681c2a)}
     <figure class="concert-scene scene-market"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85" alt="Festive Christmas decorations and lights"><figcaption>Festive streets and Christmas markets</figcaption></figure>
     <figure class="concert-scene scene-candles"><img src="https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21e?auto=format&fit=crop&w=1200&q=85" alt="Warm Christmas lights and decorations"><figcaption>Candlelit Christmas celebrations</figcaption></figure>
   </div>
-  <div class="concert-film second-film">
-    <div class="film-label"><span>ANOTHER CHRISTMAS PERFORMANCE</span><span class="film-light">● NOW SHOWING</span></div>
-    <div class="film-screen"><iframe src="https://www.youtube-nocookie.com/embed/crIW3lARabs?rel=0" title="Orchestral Christmas carols sung by choir" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <div class="film-caption"><strong>Carols from the grand hall</strong><span>Choir, orchestra and much-loved Christmas hymns</span></div>
-  </div>
-  <p class="cinema-note">Select play on either film to watch the full performance. Videos are provided by their respective YouTube channels.</p>
-</section>
-<footer><div class="footer-decor" aria-hidden="true">🎄 🎁 🔔 ⭐ 🎄</div>May the good news of Christ’s birth fill your home with peace and joy.<br>Christmas hymns • A resource for personal devotion and congregational worship</footer>
+  <p class="cinema-note">The playlist starts muted to comply with browser autoplay rules. Turn on the sound in the video player, or choose another performance with the shuffle button.</p>
+</section><div class="footer-decor" aria-hidden="true">🎄 🎁 🔔 ⭐ 🎄</div>May the good news of Christ’s birth fill your home with peace and joy.<br>Christmas hymns • A resource for personal devotion and congregational worship</footer>
 <script>
 const hymns=[
 ["Hark! The Herald Angels Sing","Charles Wesley / Felix Mendelssohn","angels","A joyful proclamation of Christ’s birth."],
@@ -362,6 +358,46 @@ function render(){
 }search.addEventListener("input",render);
 category.addEventListener("change",render);
 render();
+
+// Shuffled Christmas video cinema: no immediate repeats; rotates automatically.
+const christmasPlaylist=[
+  {id:"rHnG3WxxFOA",title:"Somewhere in My Memory — John Williams",description:"The Home Alone Christmas theme, performed with chorus and orchestra."},
+  {id:"0EUeP2zGx3o",title:"Star of Bethlehem — John Williams",description:"The official Home Alone soundtrack recording from Sony Soundtracks."},
+  {id:"kr3WqWxCvLc",title:"O Holy Night — Millennial Choirs & Orchestras",description:"Ashley Stewart with Millennial Choirs & Orchestras."},
+  {id:"aai81HKW3jc",title:"Classical Christmas Choir & Orchestra",description:"A festive programme of traditional carols in concert settings."},
+  {id:"AMSc8UWt4Sk",title:"A Choral Christmas — Choir & Orchestra",description:"Christmas carols performed with choir and orchestra."},
+  {id:"crIW3lARabs",title:"Christmas carols — Choir & Orchestra",description:"Another festive choral and orchestral performance."}
+];
+const christmasFrame=document.getElementById("christmas-video");
+const christmasTitle=document.getElementById("christmas-video-title");
+const christmasDescription=document.getElementById("christmas-video-description");
+const shuffleStatus=document.getElementById("shuffle-status");
+const shuffleButton=document.getElementById("shuffle-next");
+let shuffleBag=[];
+let lastChristmasVideo=-1;
+function refillChristmasShuffle(){
+  shuffleBag=christmasPlaylist.map((_,i)=>i).filter(i=>i!==lastChristmasVideo);
+  for(let i=shuffleBag.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffleBag[i],shuffleBag[j]]=[shuffleBag[j],shuffleBag[i]];
+  }
+}
+function showNextChristmasVideo(){
+  if(!shuffleBag.length) refillChristmasShuffle();
+  const nextIndex=shuffleBag.pop();
+  const video=christmasPlaylist[nextIndex];
+  lastChristmasVideo=nextIndex;
+  christmasFrame.src="https://www.youtube-nocookie.com/embed/"+video.id+"?autoplay=1&mute=1&playsinline=1&rel=0";
+  christmasFrame.title=video.title;
+  christmasTitle.textContent=video.title;
+  christmasDescription.textContent=video.description;
+  shuffleStatus.textContent="● NOW SHOWING";
+}
+if(christmasFrame&&shuffleButton){
+  showNextChristmasVideo();
+  shuffleButton.addEventListener("click",showNextChristmasVideo);
+  window.setInterval(showNextChristmasVideo,180000);
+}
 
 </script>
 </body></html>
